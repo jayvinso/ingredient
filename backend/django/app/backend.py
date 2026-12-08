@@ -351,8 +351,24 @@ def random_recipes(number: int) -> list[str]:
 
 
 def random_ingredients(number: int) -> list[str]:
-    """GET /random/ingredients?number=... -> random ingredient strings."""
-    raise NotImplementedError
+    from random import randrange
+
+    result = es.search(
+        index="ingredients",
+        body={
+            "size": number,
+            "_source": ["title"],
+            "query": {
+                "function_score": {
+                    "random_score": {
+                        "seed": randrange(2**31),
+                        "field": "_seq_no",
+                    }
+                }
+            },
+        },
+    )
+    return [hit["_source"]["title"] for hit in result["hits"]["hits"]]
 
 
 def random_action_items(number: int) -> list[str]:

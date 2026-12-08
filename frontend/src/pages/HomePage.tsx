@@ -46,6 +46,14 @@ export default function HomePage() {
             <span aria-hidden="true">→</span>
           </a>
         </section>
+        <section className="home-page__card" aria-labelledby="off-menu-title">
+            <p className="home-page__eyebrow">The obscure recipe game</p>
+            <h2 id="off-menu-title">Off Menu</h2>
+            <p>Find obscure recipes, one ingredient at a time.</p>
+            <a className="home-page__link" href="#/off-menu">
+              Play Off Menu <span aria-hidden="true">→</span>
+            </a>
+        </section>
       </div>
     </main>
   )
